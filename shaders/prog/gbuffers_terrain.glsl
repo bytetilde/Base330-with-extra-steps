@@ -37,7 +37,7 @@ layout(location = 2) out vec4 lightData;
 void main() {
   vec4 tex = texture(gtexture, texcoord);
   color = vec4(tex.rgb * glcolor.rgb, tex.a);
-  color.rgb = srgbToLinear(color.rgb);
+  color = srgbToLinear(color);
   if(color.a < alphaTestRef) discard;
   normalData = vec4(octEncode(normalize(normal)),
                     octEncode(pbrPerturbNormal(normal, pbrDecodeNormals(texture(normals, texcoord)),

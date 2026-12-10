@@ -28,11 +28,10 @@ layout(location = 1) out vec4 normalData;
 layout(location = 2) out vec4 lightData;
 
 void main() {
-  color = glcolor;
-  color.rgb = srgbToLinear(color.rgb);
+  color = srgbToLinear(glcolor);
   if(color.a < alphaTestRef) discard;
   normalData = vec4(octEncode(normalize(normal)), octEncode(normalize(normal)));
-  lightData = vec4(lmcoord, 0.0, glcolor.a);
+  lightData = vec4(lmcoord, 0.0, 1.0);
 }
 
 #endif

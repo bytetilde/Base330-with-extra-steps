@@ -35,7 +35,7 @@ void main() {
     vec3 pos = screenToView(vec3(gl_FragCoord.xy / vec2(viewWidth, viewHeight), 1.0));
     color = vec4(calcSkyColor(normalize(pos)), 1.0);
   }
-  color.rgb = srgbToLinear(color.rgb);
+  color = srgbToLinear(color);
   lightData = vec4(0.0, 0.0, 1.0, 1.0);
 }
 

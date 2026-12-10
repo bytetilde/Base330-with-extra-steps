@@ -20,7 +20,7 @@ layout(location = 0) out vec4 color;
 
 void main() {
   vec4 tex = texture(colortex0, texcoord);
-  color = vec4(linearToSrgb(tex.rgb), tex.a);
+  color = linearToSrgb(tex);
 }
 
 #endif

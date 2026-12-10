@@ -32,11 +32,10 @@ layout(location = 2) out vec4 lightData;
 
 void main() {
   vec4 tex = texture(gtexture, texcoord);
-  color = vec4(tex.rgb * glcolor.rgb, tex.a);
-  color.rgb = srgbToLinear(color.rgb);
+  color = srgbToLinear(tex * glcolor);
   if(color.a < alphaTestRef) discard;
   normalData = vec4(octEncode(normalize(normal)), octEncode(normalize(normal)));
-  lightData = vec4(lmcoord, 0.0, glcolor.a);
+  lightData = vec4(lmcoord, 0.0, 1.0);
 }
 
 #endif

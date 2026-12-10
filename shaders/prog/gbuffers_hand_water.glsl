@@ -27,9 +27,8 @@ layout(location = 0) out vec4 color;
 
 void main() {
   vec4 tex = texture(gtexture, texcoord);
-  color = vec4(tex.rgb * glcolor.rgb, tex.a);
-  color.rgb = srgbToLinear(color.rgb);
-  color.rgb = calcLighting(color.rgb, lmcoord, glcolor.a);
+  color = srgbToLinear(tex * glcolor);
+  color.rgb = calcLighting(color.rgb, lmcoord, 1.0);
   if(color.a < alphaTestRef) discard;
 }
 

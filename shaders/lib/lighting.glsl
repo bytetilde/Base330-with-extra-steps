@@ -19,7 +19,7 @@ vec3 sampleLightmap(vec2 lmcoord) {
 }
 
 vec3 calcLighting(vec3 color, vec2 lmcoord, float ao) {
-  return color * sampleLightmap(lmcoord) * ao;
+  return color * sampleLightmap(lmcoord) * srgbToLinear(ao);
 }
 
 #endif
