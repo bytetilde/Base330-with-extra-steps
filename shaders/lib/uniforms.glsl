@@ -1,13 +1,8 @@
 #ifndef LIB_UNIFORMS
 #define LIB_UNIFORMS
 
-/*
-const int colortex0Format = RGBA16F;
-*/
+#include "/lib/buffers.glsl"
 
-uniform sampler2D colortex0;
-uniform sampler2D colortex1;
-uniform sampler2D colortex2;
 uniform sampler2D lightmap;
 uniform sampler2D mclightmap;
 uniform sampler2D gtexture;

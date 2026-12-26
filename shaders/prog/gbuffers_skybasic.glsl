@@ -16,7 +16,6 @@ void main() {
 #include "/lib/util/coordspace.glsl"
 
 in vec4 glcolor;
-/* RENDERTARGETS: 0,2 */
 layout(location = 0) out vec4 color;
 layout(location = 1) out vec4 lightData;
 

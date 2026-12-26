@@ -6,6 +6,7 @@
 - Folder structure & dimension stubs
 - Hybrid rendering (opaque deferred, translucent forward)
 - Uniforms in that one file right there
+- Buffer allocation thing? (`tools/buffers.py` and `templates/buffers.txt`)
 - PBR support (labPBR and hopefully correct oldPBR)
   Only normals are written for now, in colortex1, octahedral encoding:
   - colortex1.rg: face normals
@@ -17,4 +18,8 @@
 
 It's the structure I tend to converge on
 
+---
+
 Public domain (Unlicense) I think
+
+Except tonemapping that has 8 billion other licenses

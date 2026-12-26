@@ -1,0 +1,31 @@
+colortexColor
+  format RGBA16F
+colortexNormalData
+  format RGBA
+colortexLightData
+  format RGBA
+
+!targets gbuffers_armor_glint colortexColor colortexNormalData colortexLightData
+!targets gbuffers_basic colortexColor colortexNormalData colortexLightData
+!targets gbuffers_beaconbeam colortexColor colortexNormalData colortexLightData
+!targets gbuffers_block colortexColor colortexNormalData colortexLightData
+!targets gbuffers_block_translucent colortexColor
+!targets gbuffers_clouds colortexColor colortexNormalData colortexLightData
+!targets gbuffers_entities colortexColor colortexNormalData colortexLightData
+!targets gbuffers_entities_translucent colortexColor
+!targets gbuffers_hand colortexColor colortexNormalData colortexLightData
+!targets gbuffers_hand_water colortexColor
+!targets gbuffers_skybasic colortexColor colortexLightData
+!targets gbuffers_skytextured colortexColor colortexNormalData colortexLightData
+!targets gbuffers_spidereyes colortexColor colortexNormalData colortexLightData
+!targets gbuffers_terrain colortexColor colortexNormalData colortexLightData
+!targets gbuffers_textured colortexColor colortexNormalData colortexLightData
+!targets gbuffers_textured_lit colortexColor colortexNormalData colortexLightData
+!targets gbuffers_water colortexColor
+!targets gbuffers_weather colortexColor
+!targets deferred colortexColor
+!targets composite colortexColor
+!targets final colortexColor
+
+!blend colortexNormalData off gbuffers_armor_glint gbuffers_basic gbuffers_beaconbeam gbuffers_block gbuffers_clouds gbuffers_entities gbuffers_hand gbuffers_skytextured gbuffers_spidereyes gbuffers_terrain gbuffers_textured gbuffers_textured_lit
+!blend colortexLightData off gbuffers_armor_glint gbuffers_basic gbuffers_beaconbeam gbuffers_block gbuffers_clouds gbuffers_entities gbuffers_hand gbuffers_skybasic gbuffers_skytextured gbuffers_spidereyes gbuffers_terrain gbuffers_textured gbuffers_textured_lit

@@ -216,6 +216,9 @@ vec3 uvToUnitVector(float u, float v) {
 vec3 uvToUnitVector(uint u, uint v) {
   return uvToUnitVector(uintToFloat(u), uintToFloat(v));
 }
+vec3 uvToUnitVector(uvec2 uv) {
+  return uvToUnitVector(uintToFloat(uv.x), uintToFloat(uv.y));
+}
 
 vec2 uvToDisk(vec2 uv) {
   vec2 p = uv * 2.0 - 1.0;

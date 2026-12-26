@@ -15,12 +15,11 @@ void main() {
 #include "/lib/lighting.glsl"
 
 in vec2 texcoord;
-/* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 color;
 
 void main() {
-  vec4 albedo = texture(colortex0, texcoord);
-  vec4 lightData = texture(colortex2, texcoord);
+  vec4 albedo = texture(colortexColor, texcoord);
+  vec4 lightData = texture(colortexLightData, texcoord);
   if(lightData.b > 0.5) color = albedo;
   else color = vec4(calcLighting(albedo.rgb, lightData.xy, lightData.a), albedo.a);
 }

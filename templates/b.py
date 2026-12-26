@@ -148,7 +148,7 @@ def process_settings(lines, vars=None, fn='<unknown>', bl=1):
     else: nc.append(l)
     i += 1
   return nc
-def do_settings(basep = 'lib/settings'):
+def do_settings(basep='lib/settings'):
   if(os.path.isdir(os.path.join(BB, basep))):
     for f in os.listdir(os.path.join(BB, basep)): do_settings(os.path.join(basep, f))
     return
@@ -273,26 +273,11 @@ def process_lang(lines, vars=None, fn='<unknown>', bl=1):
     for k, v in sorted(vars.items(), key=lambda x: -len(x[0])): l = l.replace('%' + k, v)
     rw = l[:len(l) - len(l.lstrip())]
     s = l.lstrip()
-    if(rw == ''):
-      level = 0
-      istk = []
-    else:
-      mi = None
-      for ix, (is_, lv) in enumerate(istk):
-        if(is_ == rw):
-          mi = ix
-          break
-      if(mi is not None):
-        istk = istk[:mi + 1]
-        level = istk[-1][1]
-      else:
-        cw = _tabw(istk[-1][0]) if istk else 0
-        nw = _tabw(rw)
-        if(nw > cw and len(istk) < 3):
-          level = (istk[-1][1] if istk else 0) + 1
-          istk.append((rw, level))
-        else: _err(fn, ln, 'inconsistent indentation')
-    if(level > 3): _err(fn, ln, 'too many indentation levels (max 3)')
+    if(not rw): istk.clear()
+    elif(rw in istk): del istk[istk.index(rw) + 1:]
+    elif(len(istk) < 3 and _tabw(rw) > (_tabw(istk[-1]) if istk else 0)): istk.append(rw)
+    else: _err(fn, ln, 'inconsistent indentation')
+    level = len(istk)
     if(level == 0):
       _flush_option(out, cur, vals, comms)
       _flush_screen(out, scr, scomms)

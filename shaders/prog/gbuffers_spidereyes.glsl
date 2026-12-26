@@ -22,7 +22,6 @@ void main() {
 in vec2 texcoord;
 in vec4 glcolor;
 in vec3 normal;
-/* RENDERTARGETS: 0,1,2 */
 layout(location = 0) out vec4 color;
 layout(location = 1) out vec4 normalData;
 layout(location = 2) out vec4 lightData;

@@ -15,11 +15,10 @@ void main() {
 #include "/lib/color/color.glsl"
 
 in vec2 texcoord;
-/* RENDERTARGETS: 0 */
 layout(location = 0) out vec4 color;
 
 void main() {
-  vec4 tex = texture(colortex0, texcoord);
+  vec4 tex = texture(colortexColor, texcoord);
   color = linearToSrgb(tex);
 }
 
